@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Redeem Code</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    input { padding: 10px; width: 200px; }
+    button { padding: 10px; }
+    pre { text-align: left; background: #f4f4f4; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Redeem Code</h1>
+  <input type="text" id="code" placeholder="Masukkan kode">
+  <button onclick="redeem()">Redeem</button>
+  <div id="result"></div>
+
+  <script>
+    async function redeem() {
+      const code = document.getElementById("code").value.trim();
+      const res = await fetch(`https://redeem-server-production.up.railway.app/redeem/${code}`);
+      const data = await res.json();
+
+      if (data.success) {
+        document.getElementById("result").innerHTML = `
+          <h2>${data.data.type}</h2>
+          <pre>${JSON.stringify(data.data, null, 2)}</pre>
+        `;
+      } else {
+        document.getElementById("result").innerHTML = `<p style="color:red">${data.message}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
